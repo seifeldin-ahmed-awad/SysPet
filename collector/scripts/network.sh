@@ -1,27 +1,53 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+LOG_FILE="$SCRIPT_DIR/../history.csv"
+
+if [[ ! -s "$LOG_FILE" ]]; then
+    echo "timestamp,metric,value" > "$LOG_FILE"
+fi
+
 read_network() {
-    awk -F'[: ]+' '
-        NR > 2 && $2 != "lo" {
-            received += $3
-            sent += $11
+    awk '
+        NR > 2 {
+            gsub(":", "", $1)
+
+            if ($1 != "lo") {
+                received += $2
+                sent += $10
+            }
         }
-        END { print received + 0, sent + 0 }
+        END {
+            print received + 0, sent + 0
+        }
     ' /proc/net/dev
 }
 
-read -r old_received old_sent <<< "$(read_network)"
+read -r previous_received previous_sent < <(read_network)
 
 while true
 do
     sleep 1
-    read -r new_received new_sent <<< "$(read_network)"
 
-    received_per_second=$((new_received - old_received))
-    sent_per_second=$((new_sent - old_sent))
+    read -r current_received current_sent < <(read_network)
+
+    received_per_second=$((current_received - previous_received))
+    sent_per_second=$((current_sent - previous_sent))
+
+    if (( received_per_second < 0 )); then
+        received_per_second=0
+    fi
+
+    if (( sent_per_second < 0 )); then
+        sent_per_second=0
+    fi
+
+    timestamp=$(date +%s)
 
     echo "Received: ${received_per_second} bytes/s | Sent: ${sent_per_second} bytes/s"
+    echo "$timestamp,network_rx_bytes_per_sec,$received_per_second" >> "$LOG_FILE"
+    echo "$timestamp,network_tx_bytes_per_sec,$sent_per_second" >> "$LOG_FILE"
 
-    old_received=$new_received
-    old_sent=$new_sent
+    previous_received=$current_received
+    previous_sent=$current_sent
 done
