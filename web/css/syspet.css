@@ -1,0 +1,267 @@
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .graph-paper-canvas {
+      background-color: #FBFAF6;
+      background-image:
+        linear-gradient(to right, rgba(11, 37, 69, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 37, 69, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .retro-shadow {
+      box-shadow: 3px 3px 0px #0B2545;
+    }
+
+    .retro-shadow-sm {
+      box-shadow: 2px 2px 0px #0B2545;
+    }
+
+    /* Mood-reactive atmospheric washes */
+    .mood-calm .habitat-wash {
+      background: linear-gradient(180deg, #D9F3FA 0%, #EFF4FF 65%, #FBFAF6 100%);
+    }
+    .mood-busy .habitat-wash {
+      background: linear-gradient(180deg, #FEF0C7 0%, #FDE68A 45%, #FBFAF6 100%);
+    }
+    .mood-overheated .habitat-wash {
+      background: linear-gradient(180deg, #FFDAD7 0%, #FFB3AE 45%, #FBFAF6 100%);
+    }
+    .mood-sleepy .habitat-wash {
+      background: linear-gradient(180deg, #D3E4FF 0%, #E6EEFF 55%, #FBFAF6 100%);
+    }
+
+    @keyframes whaleBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+    @keyframes whaleBusy {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      25% { transform: translateY(-6px) translateX(4px); }
+      75% { transform: translateY(3px) translateX(-4px); }
+    }
+    @keyframes whaleOverheat {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(-3px, -2px); }
+      50% { transform: translate(3px, 2px); }
+      75% { transform: translate(-2px, 2px); }
+    }
+    @keyframes whaleSleep {
+      0%, 100% { transform: translateY(2px) rotate(1deg); }
+      50% { transform: translateY(7px) rotate(2deg); }
+    }
+
+    .mood-calm .whale-sprite { animation: whaleBob 3.2s ease-in-out infinite; }
+    .mood-busy .whale-sprite { animation: whaleBusy 1.6s ease-in-out infinite; }
+    .mood-overheated .whale-sprite { animation: whaleOverheat 0.35s linear infinite; filter: saturate(1.25) hue-rotate(-14deg); }
+    .mood-sleepy .whale-sprite { animation: whaleSleep 5s ease-in-out infinite; filter: saturate(0.75) brightness(0.95); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .whale-sprite { animation: none !important; }
+    }
+
+    #cpu-history-bars {
+      height: 44px;
+      display: flex;
+      align-items: end;
+      gap: 4px;
+    }
+
+    .simulated-chip {
+      letter-spacing: 0.08em;
+    }
+
+    @media (min-width: 1024px) {
+      #widget-sidebar {
+        order: 1;
+      }
+      #pet-stage {
+        order: 2;
+      }
+    }
+
+    html,
+    body {
+      min-width: 320px;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body.graph-paper-canvas {
+      min-height: 100vh !important;
+    }
+
+    #normla-img,
+    .whale-sprite,
+    .habitat-wash img,
+    main img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 1023px) {
+      header.max-w-\[1280px\],
+      main.max-w-\[1280px\],
+      footer.max-w-\[1280px\] {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+
+      footer > div {
+        align-items: stretch;
+      }
+
+      footer > div > div:first-child,
+      footer > div > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #app-root,
+      #app-root .habitat-wash,
+      #app-root main,
+      #app-root aside,
+      #app-root article,
+      #app-root header,
+      #app-root footer {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      #app-root .grid-cols-12 {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      #app-root .col-span-12,
+      #app-root [class*="col-span-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      #app-root .relative.grid,
+      #app-root .grid.grid-cols-12 {
+        align-items: stretch;
+      }
+
+      #app-root main img {
+        max-height: 320px;
+        object-fit: contain;
+      }
+
+      #app-root header.max-w-\[1280px\] {
+        gap: 10px;
+      }
+
+      #app-root header.max-w-\[1280px\] h1 {
+        font-size: 30px;
+        line-height: 36px;
+      }
+
+      #app-root main.max-w-\[1280px\],
+      #app-root footer.max-w-\[1280px\] {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+
+      #app-root main .grid,
+      #app-root footer .flex {
+        min-width: 0;
+      }
+
+      #app-root footer > div {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #app-root footer > div > div:first-child {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      #app-root footer > div > div:last-child {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #app-root footer button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #app-root {
+        min-width: 0;
+      }
+
+      #app-root header.max-w-\[1280px\] {
+        align-items: center;
+        justify-content: center;
+      }
+
+      #app-root header.max-w-\[1280px\] h1 {
+        order: -1;
+        width: 100%;
+        font-size: 24px;
+        line-height: 30px;
+      }
+
+      #app-root header.max-w-\[1280px\] > div:last-child {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      #app-root header.max-w-\[1280px\] > div:first-child {
+        display: none;
+      }
+
+      #app-root header.max-w-\[1280px\] #auto-pulse-label {
+        display: none;
+      }
+
+      #app-root header.max-w-\[1280px\] #auto-pulse-btn {
+        width: 44px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      #app-root article header h2,
+      #app-root article header h3 {
+        max-width: 72%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #app-root article header [data-design-text-token="label-sm"] {
+        display: none;
+      }
+
+      #app-root .retro-shadow,
+      #app-root .retro-shadow-sm {
+        box-shadow: 2px 2px 0 #0B2545;
+      }
+
+      #app-root footer > div > div:first-child {
+        grid-template-columns: 1fr;
+      }
+
+      #app-root footer > div > div:last-child {
+        grid-template-columns: 1fr;
+      }
+    }
