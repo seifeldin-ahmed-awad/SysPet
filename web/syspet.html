@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Normla Sys Pet — Simulated Marine Habitat</title>
+  <title>Normla Sys Pet — Live Marine Habitat</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <header class="max-w-[1280px] mx-auto px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
       <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest border border-deep-ink rounded-full retro-shadow-sm">
         <!-- COMPONENT: badge-dot -->
-        <span id="heartbeat-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Simulated pet active" class="inline-block w-3 h-3 bg-success border border-deep-ink rounded-full"></span>
+        <span id="heartbeat-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Collector status" class="inline-block w-3 h-3 bg-success border border-deep-ink rounded-full"></span>
         <span class="font-label text-label-sm uppercase text-deep-ink tabular-nums" data-design-text-token="label-sm">SYS_PET // v1.4</span>
       </div>
 
@@ -34,9 +34,9 @@
         </span>
 
         <!-- COMPONENT: button-secondary -->
-        <button id="auto-pulse-btn" aria-label="Toggle simulated auto pulse" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-deep-ink border border-deep-ink rounded-full retro-shadow-sm hover:bg-hero-aqua transition-colors duration-state-change ease-state-change">
+        <button id="auto-pulse-btn" aria-label="Toggle live collector refresh" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-deep-ink border border-deep-ink rounded-full retro-shadow-sm hover:bg-hero-aqua transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sensors</span>
-          <span id="auto-pulse-label" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">AUTO-PULSE: ON</span>
+          <span id="auto-pulse-label" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">LIVE REFRESH: ON</span>
         </button>
       </div>
     </header>
@@ -79,7 +79,7 @@
                   <div>
                     <h3 id="habitat-mood-title" class="font-headline text-headline-md text-deep-ink" data-design-text-token="headline-md">Calm Tide</h3>
                     <p id="habitat-mood-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                      Normla glides through cool cerulean waters while simulated load stays light.
+                      Normla glides through the reef while live system readings update.
                     </p>
                   </div>
                 </div>
@@ -91,19 +91,17 @@
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-12 md:col-span-4 md:mt-gutter-xl bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow overflow-hidden">
               <header class="flex items-center justify-between px-gutter-md py-gutter-sm bg-hero-aqua border-b border-deep-ink">
                 <h2 class="font-label text-label-lg uppercase text-deep-ink" data-design-text-token="label-lg">ASCII_FACE.TTY</h2>
-                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">SAMPLE</span>
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">LIVE</span>
               </header>
 
               <div class="p-gutter-md flex flex-col gap-gutter-md bg-light-surface-container-lowest">
                 <!-- Expressive ASCII Face Readout -->
-                <div class="p-gutter-md bg-deep-ink text-light-surface-bright border border-deep-ink rounded text-center">
-                  <pre id="ascii-art-box" class="font-label text-label-sm leading-tight text-hero-aqua select-all whitespace-pre" data-design-text-token="label-sm">   .  o  .
-  ( ˘ ▽ ˘ )ノ°
-  /~~~~~~~\</pre>
-                  <p id="ascii-kaomoji" class="font-label text-label-lg text-accent mt-gutter-sm" data-design-text-token="label-lg">( ˘ ▽ ˘ )ノ°</p>
+                <div id="ascii-face-display" class="ascii-face-display" role="status" aria-live="polite" aria-label="Happy face">
+                  <span id="ascii-face" class="ascii-face-monitor" aria-hidden="true">(^_^)</span>
+                  <span id="ascii-face-label" class="ascii-face-label">Happy</span>
                 </div>
 
-                <p id="ascii-caption" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                <p id="ascii-caption" class="font-body text-body-md text-light-on-surface text-pretty" aria-live="polite" data-design-text-token="body-md">
                   &#34;Water feels crisp! CPU is breezing along.&#34;
                 </p>
               </div>
@@ -132,22 +130,18 @@
               </div>
               <!-- COMPONENT: badge-numeric -->
               <span id="log-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-xs bg-accent text-on-accent border border-deep-ink rounded-full">
-                <span id="log-count" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+                <span id="log-count" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
               </span>
             </header>
 
             <div class="p-gutter-md">
               <ul id="mood-log-list" class="flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-surface tabular-nums">
                 <li class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
-                  <span data-design-text-token="label-sm">[10:40:12] MOOD → CALM TIDE · CPU 24% · ( ˘ ▽ ˘ )ノ°</span>
-                  <span class="text-success uppercase" data-design-text-token="label-sm">NOMINAL</span>
+                  <span data-design-text-token="label-sm">COLLECTOR STATUS · WAITING FOR LIVE CSV</span>
+                  <span class="text-light-on-surface-variant uppercase" data-design-text-token="label-sm">WAIT</span>
                 </li>
                 <li class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
-                  <span data-design-text-token="label-sm">[10:38:05] SPOUT CHECK · THERMAL 44°C · WATER CLEAR</span>
-                  <span class="text-light-primary uppercase" data-design-text-token="label-sm">OK</span>
-                </li>
-                <li class="flex items-center justify-between gap-gutter-md py-gutter-xs">
-                  <span data-design-text-token="label-sm">[10:35:00] NORMLA.SYS MOUNTED ON DESKTOP</span>
+                  <span data-design-text-token="label-sm">NORMLA.SYS MOUNTED ON DESKTOP</span>
                   <span class="text-light-on-surface-variant uppercase" data-design-text-token="label-sm">BOOT</span>
                 </li>
               </ul>
@@ -158,89 +152,87 @@
         <!-- Right Sidebar Stack (4 cols): System Mood Presets & Load Sliders -->
         <aside id="widget-sidebar" class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
           <div class="px-gutter-sm flex items-center justify-between">
-            <h2 class="font-headline text-headline-md text-deep-ink" data-design-text-token="headline-md">SYSTEM MOODS</h2>
-            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">4 STATES</span>
+            <h2 class="font-headline text-headline-md text-deep-ink" data-design-text-token="headline-md">LIVE SENSES</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">REAL DATA</span>
           </div>
 
-          <!-- Mood Preset 1: Calm Tide -->
-          <!-- COMPONENT: card-interactive-2 -->
-          <div role="button" tabindex="0" data-mood-preset="calm" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="mood-preset-card p-gutter-md bg-hero-aqua border border-deep-ink rounded retro-shadow-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="p-gutter-md bg-hero-aqua border border-deep-ink rounded retro-shadow-sm">
             <header class="flex items-center justify-between mb-gutter-xs">
-              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Calm Tide</h3>
-              <span class="font-label text-label-sm px-gutter-sm bg-success text-on-success border border-deep-ink rounded-full tabular-nums" data-design-text-token="label-sm">24% CPU</span>
+              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">CPU / Load</h3>
+              <span id="cpu-load-signal" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Waiting</span>
             </header>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Cool cerulean waters and a cheerful ASCII spout.
+            <p id="cpu-load-signal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Real collector readings.
             </p>
           </div>
 
-          <!-- Mood Preset 2: Busy Current -->
-          <!-- COMPONENT: card-interactive-2 -->
-          <div role="button" tabindex="0" data-mood-preset="busy" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="mood-preset-card p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm hover:bg-hero-aqua cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm">
             <header class="flex items-center justify-between mb-gutter-xs">
-              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Busy Current</h3>
-              <span class="font-label text-label-sm text-warning tabular-nums" data-design-text-token="label-sm">68% CPU</span>
+              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Disk / Memory</h3>
+              <span id="disk-memory-signal" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Waiting</span>
             </header>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Sunlit amber wash as background builds spin up.
+            <p id="disk-memory-signal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Real collector readings.
             </p>
           </div>
 
-          <!-- Mood Preset 3: Overheated Reef -->
-          <!-- COMPONENT: card-interactive-2 -->
-          <div role="button" tabindex="0" data-mood-preset="overheated" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="mood-preset-card p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm hover:bg-hero-aqua cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm">
             <header class="flex items-center justify-between mb-gutter-xs">
-              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Overheated Reef</h3>
-              <span class="font-label text-label-sm text-light-error tabular-nums" data-design-text-token="label-sm">94% CPU</span>
+              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Process Count</h3>
+              <span id="fever-signal" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Waiting</span>
             </header>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Coral-red alert state when thermals spike high.
+            <p id="fever-signal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Real process count for the Feverish threshold.
             </p>
           </div>
 
-          <!-- Mood Preset 4: Deep Sleep -->
-          <!-- COMPONENT: card-interactive-2 -->
-          <div role="button" tabindex="0" data-mood-preset="sleepy" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="mood-preset-card p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm hover:bg-hero-aqua cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow-sm">
             <header class="flex items-center justify-between mb-gutter-xs">
-              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Deep Sleep</h3>
-              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">6% CPU</span>
+              <h3 class="font-title text-title-md text-deep-ink" data-design-text-token="title-md">Guard / Brain</h3>
+              <span id="component-signal" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Waiting</span>
             </header>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-              Quiet twilight tide when the workstation idles.
+            <p id="component-signal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Separate team components have not provided events.
             </p>
           </div>
 
-          <!-- Simulated System Load Card -->
+          <!-- Live System Load Card -->
           <article class="p-gutter-md bg-light-surface-container-lowest border border-deep-ink rounded retro-shadow">
             <header class="flex items-center justify-between mb-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
-              <h3 class="font-label text-label-lg uppercase text-deep-ink" data-design-text-token="label-lg">SIMULATED SYSTEM LOAD</h3>
-              <span class="font-label text-label-sm text-light-on-surface-variant simulated-chip" data-design-text-token="label-sm">SIMULATED</span>
+              <h3 class="font-label text-label-lg uppercase text-deep-ink" data-design-text-token="label-lg">SYSTEM READINGS</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant collector-status-chip" data-design-text-token="label-sm">WAITING</span>
             </header>
             <div class="flex flex-col gap-gutter-sm">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="flex items-center justify-between font-label text-label-sm text-deep-ink tabular-nums" data-design-text-token="label-sm">
-                  <span>CPU LOAD · SIMULATED</span>
-                  <span id="cpu-slider-val">24%</span>
+                  <span>CPU LOAD · LIVE</span>
+                  <span id="cpu-slider-val">Unavailable</span>
                 </span>
-                <input id="cpu-slider" aria-label="Simulated CPU load" type="range" min="2" max="100" value="24" class="w-full accent-light-primary cursor-pointer">
+                <input id="cpu-slider" aria-label="Live CPU load" type="range" min="0" max="100" value="0" class="w-full accent-light-primary cursor-pointer">
               </label>
 
               <label class="flex flex-col gap-gutter-xs">
                 <span class="flex items-center justify-between font-label text-label-sm text-deep-ink tabular-nums" data-design-text-token="label-sm">
-                  <span>MEMORY · SIMULATED</span>
-                  <span id="mem-slider-val">42%</span>
+                  <span>MEMORY · LIVE</span>
+                  <span id="mem-slider-val">Unavailable</span>
                 </span>
-                <input id="mem-slider" aria-label="Simulated memory usage" type="range" min="10" max="98" value="42" class="w-full accent-light-primary cursor-pointer">
+                <input id="mem-slider" aria-label="Live memory usage" type="range" min="0" max="100" value="0" class="w-full accent-light-primary cursor-pointer">
               </label>
 
               <label class="flex flex-col gap-gutter-xs">
                 <span class="flex items-center justify-between font-label text-label-sm text-deep-ink tabular-nums" data-design-text-token="label-sm">
-                  <span>THERMAL · SIMULATED</span>
-                  <span id="temp-slider-val">44°C</span>
+                  <span>PROCESS COUNT · LIVE</span>
+                  <span id="process-slider-val">Unavailable</span>
                 </span>
-                <input id="temp-slider" aria-label="Simulated temperature" type="range" min="30" max="95" value="44" class="w-full accent-light-primary cursor-pointer">
+                <input id="process-slider" aria-label="Live process count" type="range" min="0" max="1000" value="0" class="w-full accent-light-primary cursor-not-allowed" disabled>
               </label>
-            <div class="pt-gutter-sm border-t border-light-outline-variant"><div class="flex items-center justify-between mb-gutter-xs"><span class="font-label text-label-sm uppercase">CPU history</span><span class="font-label text-label-sm text-light-on-surface-variant uppercase">Sample data</span></div><div id="cpu-history-bars" role="img" aria-label="CPU history sample data"></div></div></div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant"><div class="flex items-center justify-between mb-gutter-xs"><span class="font-label text-label-sm uppercase">CPU history</span><span class="font-label text-label-sm text-light-on-surface-variant uppercase">Waiting</span></div><div id="cpu-history-bars" role="img" aria-label="Live CPU history"></div></div></div>
+            <div id="collector-readouts" class="pt-gutter-sm border-t border-light-outline-variant grid grid-cols-2 gap-gutter-sm font-label text-label-sm tabular-nums">
+              <span>DISK FREE: <strong id="disk-readout">Unavailable</strong></span>
+              <span>NETWORK: <strong id="network-readout">Unavailable</strong></span>
+              <span>LOAD AVG: <strong id="load-readout">Unavailable</strong></span>
+              <span>PROCESSES: <strong id="process-readout">Unavailable</strong></span>
+            </div>
           </article>
         </aside>
       </div>
@@ -261,40 +253,35 @@
         <div class="flex items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">memory</span>
           <div>
-            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">CPU LOAD · SIMULATED</span>
-            <span id="dock-cpu" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">24%</span>
+            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">CPU LOAD · LIVE</span>
+            <span id="dock-cpu" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">Unavailable</span>
           </div>
         </div>
 
         <div class="flex items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">storage</span>
           <div>
-            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">MEMORY · SIMULATED</span>
-            <span id="dock-mem" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">6.7 GB</span>
+            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">MEMORY · LIVE</span>
+            <span id="dock-mem" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">Unavailable</span>
           </div>
         </div>
 
         <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">thermostat</span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">deployed_code</span>
           <div>
-            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">THERMAL · SIMULATED</span>
-            <span id="dock-temp" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">44°C</span>
+            <span class="block font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">PROCESS COUNT · LIVE</span>
+            <span id="dock-processes" class="font-headline text-headline-md text-deep-ink tabular-nums" data-design-text-token="headline-md">Unavailable</span>
           </div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-gutter-sm">
-        <!-- COMPONENT: button-secondary -->
-        <button id="cool-down-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-deep-ink border border-deep-ink rounded retro-shadow-sm hover:bg-hero-aqua transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ac_unit</span>
-          <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Cool Down</span>
-        </button>
-
-        <!-- COMPONENT: button-with-icon -->
-        <button id="spike-load-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent border border-deep-ink rounded retro-shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
-          <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Spike Load</span>
-        </button>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-deep-ink border border-deep-ink rounded retro-shadow-sm font-label text-label-lg uppercase">
+          Collector: Live CSV
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent border border-deep-ink rounded retro-shadow-sm font-label text-label-lg uppercase">
+          No Manual Injection
+        </span>
       </div>
     </div>
   </footer>
